@@ -39,6 +39,7 @@ export interface SportEvent {
   tags: string[];
   athletes?: string;
   organizer?: string;
+  highlights?: string[];
 }
 
 export interface SportMeta {

@@ -6,7 +6,7 @@ Aplikasi mobile jadwal event olahraga nasional dan internasional di Indonesia 20
 
 ## Features
 
-- 45 event olahraga (MotoGP, Badminton, Asian Games, Marathon, Liga 1, dll)
+- 50 event olahraga (disalin dari repo web) (MotoGP, Badminton, Asian Games, Marathon, Liga 1, dll)
 - Beranda (event terdekat, statistik, filter by sport)
 - Daftar event (pencarian & filter sport/tahun/status)
 - Kalender bulanan (navigasi tahun, tap bulan)
@@ -28,7 +28,7 @@ Scan QR code dengan Expo Go.
 
 ```
 src/
-  data/events.ts          → 45 event olahraga
+  data/events.ts          → 50 event olahraga (dibuat oleh `npm run sync`, jangan edit manual)
   types/index.ts          → TypeScript interfaces
   constants/
     colors.ts                 Dark & Light theme
@@ -52,6 +52,15 @@ src/
 npx tsc --noEmit
 npx expo export --platform android
 ```
+
+## Sinkron data dari web
+Data event disalin dari `sport-event-claude/src/lib/data.ts`:
+```bash
+npm run sync
+npx tsc --noEmit
+eas update --branch preview --message "sync data event" --environment preview
+```
+Id event mengikuti web (angka). Watchlist lama yang memakai id slug dibuang saat aplikasi pertama dibuka setelah update.
 
 ## Expo Go & EAS Update
 Proyek ini memakai Expo SDK 58. Expo Go di iPhone hanya mendukung SDK terbaru (saat ini 58), jadi proyek dengan SDK lain tidak terbuka di sana.
