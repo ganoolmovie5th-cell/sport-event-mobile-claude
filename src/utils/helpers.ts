@@ -94,7 +94,7 @@ export function getUpcomingEvents(events: SportEvent[]): SportEvent[] {
 
 export function getUniqueYears(events: SportEvent[]): number[] {
   const years = new Set(events.map((e) => getYear(e.startDate)));
-  return Array.from(years).sort();
+  return Array.from(years).sort((a, b) => a - b);
 }
 
 export function getUniqueCities(events: SportEvent[]): string[] {

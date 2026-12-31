@@ -77,5 +77,8 @@ MIT
 ## QA
 
 ```bash
+npm test
 ./node_modules/.bin/tsc --noEmit
 ```
+
+Tes helpers (`src/utils/helpers.test.ts`). `npm test` memakai `TZ=Asia/Jakarta`.
